@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import Vue3WaveAudioPlayer from '../main'
+import Vue3WaveAudioPlayer from '../index'
 
 export default {
   components: {

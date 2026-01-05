@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import Vue3WaveAudioPlayer from '../main'
+import Vue3WaveAudioPlayer from '../index'
 
 const app = createApp(App)
 

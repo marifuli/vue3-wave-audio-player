@@ -11,7 +11,7 @@ export default defineConfig(({ command }) => ({
   root: command === 'serve' ? 'src/dev' : process.cwd(),
   build: {
     lib: {
-      entry: path.resolve(__dirname, 'src/main.js'),
+      entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'Vue3WaveAudioPlayer',
       fileName: (format) => `vue3-wave-audio-player.${format}.js`
     },

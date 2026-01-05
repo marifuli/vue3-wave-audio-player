@@ -1,166 +1,61 @@
 <template>
   <div part="player" ref="player" class="player">
-    <button
-      id="play"
-      part="play"
-      ref="play"
-      v-if="loading_audio_data"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        style="margin: auto; background: rgba(255, 255, 255, 0); display: block; shape-rendering: auto"
-        width="34px"
-        height="34px"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="xMidYMid"
-      >
-        <circle
-          cx="50"
-          cy="50"
-          fill="none"
-          stroke="#858a8d"
-          stroke-width="10"
-          r="35"
-          stroke-dasharray="164.93361431346415 56.97787143782138"
-        >
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            repeatCount="indefinite"
-            dur="1s"
-            values="0 50 50;360 50 50"
-            keyTimes="0;1"
-          ></animateTransform>
+    <button id="play" part="play" ref="play" v-if="loading_audio_data">
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+        style="margin: auto; background: rgba(255, 255, 255, 0); display: block; shape-rendering: auto" width="34px"
+        height="34px" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">
+        <circle cx="50" cy="50" fill="none" stroke="#858a8d" stroke-width="10" r="35"
+          stroke-dasharray="164.93361431346415 56.97787143782138">
+          <animateTransform attributeName="transform" type="rotate" repeatCount="indefinite" dur="1s"
+            values="0 50 50;360 50 50" keyTimes="0;1"></animateTransform>
         </circle>
       </svg>
     </button>
-    <button
-      id="play"
-      part="play"
-      ref="play"
-      v-else
-      @click="playPause"
-    >
-      <svg
-        viewBox="0 0 34 34"
-        width="34"
-        height="34"
-        part="button"
-        ref="button"
-      >
-        <path
-          id="playPathButton"
-          :d="audio_paused ? playPath : pausePath"
-        ></path>
+    <button id="play" part="play" ref="play" v-else @click="playPause">
+      <svg viewBox="0 0 34 34" width="34" height="34" part="button" ref="button">
+        <path id="playPathButton" :d="audio_paused ? playPath : pausePath"></path>
       </svg>
     </button>
     <div id="current-time" part="currenttime" ref="currenttime">
       {{ currentTimeContainer_textContent }}
     </div>
     <div id="slider" part="slider" ref="slider">
-      <svg
-        id="svg"
-        part="svg"
-        ref="svg"
-        xmlns="http://www.w3.org/2000/svg"
-        :viewBox="'0 0 ' + wave_width + ' ' + wave_height"
-        :width="wave_width"
-        :height="wave_height"
-      >
+      <svg id="svg" part="svg" ref="svg" xmlns="http://www.w3.org/2000/svg"
+        :viewBox="'0 0 ' + wave_width + ' ' + wave_height" :width="wave_width" :height="wave_height">
         <defs>
           <clipPath :id="clipPathX">
-            <rect
-              x="-1"
-              y="-100"
-              :width="wave_width + 2"
-              :height="wave_height + 200"
-            >
-              <animate
-                id="animationsvgx"
-                ref="animationsvgx"
-                attributeName="x"
-                :values="'-1;' + (wave_width + 2)"
-                :dur="animationsvgx_dur"
-                fill="freeze"
-              />
+            <rect x="-1" y="-100" :width="wave_width + 2" :height="wave_height + 200">
+              <animate id="animationsvgx" ref="animationsvgx" attributeName="x" :values="'-1;' + (wave_width + 2)"
+                :dur="animationsvgx_dur" fill="freeze" />
             </rect>
           </clipPath>
           <clipPath :id="clipPathA">
-            <rect
-              :x="-1 * (wave_width + 2)"
-              y="-100"
-              :width="wave_width + 2"
-              :height="wave_height + 200"
-            >
-              <animate
-                id="animationsvg"
-                ref="animationsvg"
-                attributeName="x"
-                :values="animationsvg_val"
-                :dur="animationsvg_dur"
-                fill="freeze"
-              />
+            <rect :x="-1 * (wave_width + 2)" y="-100" :width="wave_width + 2" :height="wave_height + 200">
+              <animate id="animationsvg" ref="animationsvg" attributeName="x" :values="animationsvg_val"
+                :dur="animationsvg_dur" fill="freeze" />
             </rect>
           </clipPath>
         </defs>
-        <path
-          id="path1"
-          ref="path1"
-          stroke-width="2"
-          :d="path1_d"
-          :clip-path="'url(#' + clipPathX + ')'"
-        ></path>
-        <path
-          id="path2"
-          ref="path2"
-          stroke-width="2"
-          :d="path2_d"
-          :clip-path="'url(#' + clipPathA + ')'"
-          :style="{ display: path2_display }"
-        ></path>
+        <path id="path1" ref="path1" stroke-width="2" :d="path1_d" :clip-path="'url(#' + clipPathX + ')'"></path>
+        <path id="path2" ref="path2" stroke-width="2" :d="path2_d" :clip-path="'url(#' + clipPathA + ')'"
+          :style="{ display: path2_display }"></path>
       </svg>
-      <input
-        type="range"
-        part="input"
-        id="seek-slider"
-        max="100"
-        value="0"
-        step="any"
-        :style="{
-          height: wave_height + 'px'
-        }"
-        @input="sliderInput"
-        @change="sliderChange"
-      />
+      <input type="range" part="input" id="seek-slider" max="100" value="0" step="any" :style="{
+        height: wave_height + 'px'
+      }" @input="sliderInput" @change="sliderChange" />
     </div>
     <div id="duration" part="duration">{{ durationContainer_textContent }}</div>
   </div>
 
-  <audio
-    ref="audio_tag"
-    @ended="onFinish"
-    @abort="$emit('on_abort', $event)"
-    @canplay="$emit('on_canplay', $event)"
-    @canplaythrough="$emit('on_canplaythrough', $event)"
-    @durationchange="$emit('on_durationchange', $event)"
-    @emptied="$emit('on_emptied', $event)"
-    @error="$emit('on_error', $event)"
-    @loadeddata="$emit('on_loadeddata', $event)"
-    @loadstart="$emit('on_loadstart', $event)"
-    @pause="$emit('on_pause', $event)"
-    @play="$emit('on_play', $event)"
-    @playing="$emit('on_playing', $event)"
-    @progress="$emit('on_progress', $event)"
-    @ratechange="$emit('on_ratechange', $event)"
-    @seeked="$emit('on_seeked', $event)"
-    @seeking="$emit('on_seeking', $event)"
-    @stalled="$emit('on_stalled', $event)"
-    @suspend="$emit('on_suspend', $event)"
-    @timeupdate="$emit('on_timeupdate', $event)"
-    @volumechange="$emit('on_volumechange', $event)"
-    @waiting="$emit('waiting', $event)"
-  ></audio>
+  <audio ref="audio_tag" @ended="onFinish" @abort="$emit('on_abort', $event)" @canplay="$emit('on_canplay', $event)"
+    @canplaythrough="$emit('on_canplaythrough', $event)" @durationchange="$emit('on_durationchange', $event)"
+    @emptied="$emit('on_emptied', $event)" @error="$emit('on_error', $event)"
+    @loadeddata="$emit('on_loadeddata', $event)" @loadstart="$emit('on_loadstart', $event)"
+    @pause="$emit('on_pause', $event)" @play="$emit('on_play', $event)" @playing="$emit('on_playing', $event)"
+    @progress="$emit('on_progress', $event)" @ratechange="$emit('on_ratechange', $event)"
+    @seeked="$emit('on_seeked', $event)" @seeking="$emit('on_seeking', $event)" @stalled="$emit('on_stalled', $event)"
+    @suspend="$emit('on_suspend', $event)" @timeupdate="$emit('on_timeupdate', $event)"
+    @volumechange="$emit('on_volumechange', $event)" @waiting="$emit('waiting', $event)"></audio>
 </template>
 
 <script setup lang="ts">
@@ -203,12 +98,12 @@ interface PlayerOptions {
   animation: boolean
   animationframes: number
   normalize: boolean
-    distance: number  
-    length: number
-    startdeg: number
-    enddeg: number
-    invertdeg: boolean
-    invertpath: boolean
+  distance: number
+  length: number
+  startdeg: number
+  enddeg: number
+  invertdeg: boolean
+  invertpath: boolean
 }
 
 interface Props {
@@ -294,12 +189,12 @@ const player_options = ref<PlayerOptions>({
   animation: false,
   animationframes: 10,
   normalize: true,
-    distance: 50,
-    length: 100,
-    startdeg: 0,
-    enddeg: 360,
-    invertdeg: false,
-    invertpath: false,
+  distance: 50,
+  length: 100,
+  startdeg: 0,
+  enddeg: 360,
+  invertdeg: false,
+  invertpath: false,
 })
 
 const playPath = "M8.5 8.7c0-1.7 1.2-2.4 2.6-1.5l14.4 8.3c1.4.8 1.4 2.2 0 3l-14.4 8.3c-1.4.8-2.6.2-2.6-1.5V8.7z"
@@ -340,7 +235,7 @@ onBeforeMount(() => {
   player_options.value.width = props.wave_width
   player_options.value.height = props.wave_height
   player_options.value.type = props.wave_type
-  
+
   if (props.wave_options) {
     if (props.wave_options.samples) {
       player_options.value.samples = props.wave_options.samples
@@ -352,11 +247,11 @@ onBeforeMount(() => {
       player_options.value.height = props.wave_options.height
     }
   }
-  
+
   if (props.wave_animation) {
     animation.value = props.wave_animation
   }
-  
+
   // Finish settings
   clipPathX.value += '-' + Math.random().toString(36).slice(2)
   clipPathA.value += '-' + Math.random().toString(36).slice(2)
@@ -367,7 +262,7 @@ onBeforeMount(() => {
 
 onMounted(() => {
   if (!player.value) return
-  
+
   playPathButton.value = player.value.querySelector('#playPathButton')
   svg.value = player.value.querySelector('#svg')
   path1.value = player.value.querySelector('#path1')
@@ -383,9 +278,9 @@ onMounted(() => {
   if (svg.value) {
     svg.value.pauseAnimations()
   }
-  
+
   animationsvg_val.value = '-' + (props.wave_width + 2) + ';-1'
-  
+
   if (props.load_audio_onmount && props.src) {
     runAudioPath()
   }
@@ -402,39 +297,39 @@ watch(() => props.src, (newSrc) => {
 // Methods
 const loadSong = (event: Event) => {
   if (!audio.value) return
-  
+
   durationContainer_textContent.value = calculateTime(audio.value.duration)
   if (seekSlider.value) {
     seekSlider.value.max = audio.value.duration.toString()
   }
-  
+
   if (svg.value) {
     svg.value.unpauseAnimations()
   }
-  
+
   animationsvg_dur.value = audio.value.duration + "s"
   if (!animation.value) {
     animationsvgx_dur.value = audio.value.duration + "s"
   }
-  
+
   if (svg.value) {
     svg.value.pauseAnimations()
     svg.value.setCurrentTime(0)
   }
-  
+
   emit('on_loadedmetadata', event)
 }
 
 const playPause = () => {
   if (!audio.value) return
-  
+
   if (!props.load_audio_onmount && !loaded_audio_data.value) {
     if (props.src) {
       return runAudioPath()
     }
     return
   }
-  
+
   if (audio.value.paused) {
     audio.value.play()
     if (svg.value) {
@@ -472,20 +367,20 @@ const sliderInput = () => {
 
 const sliderChange = () => {
   if (!audio.value || !seekSlider.value) return
-  
+
   if (props.disable_seeking) {
     whilePlaying()
     return emit('tried_to_seek', false)
   }
-  
+
   emit('tried_to_seek', true)
   audio.value.currentTime = parseFloat(seekSlider.value.value)
   path2_display.value = "block"
-  
+
   if (svg.value) {
     svg.value.setCurrentTime(parseFloat(seekSlider.value.value))
   }
-  
+
   if (!audio.value.paused) {
     raf.value = requestAnimationFrame(whilePlaying)
   }
@@ -493,31 +388,31 @@ const sliderChange = () => {
 
 const onFinish = (event: Event) => {
   if (!seekSlider.value || !audio.value) return
-  
+
   seekSlider.value.value = audio.value.duration.toString()
   if (svg.value) {
     svg.value.setCurrentTime(audio.value.duration)
     svg.value.pauseAnimations()
   }
-  
+
   audio_paused.value = true
   if (raf.value) {
     cancelAnimationFrame(raf.value)
   }
-  
+
   emit('on_ended', event)
 }
 
 const whilePlaying = () => {
   if (!audio.value || !seekSlider.value) return
-  
+
   seekSlider.value.value = audio.value.currentTime.toString()
   currentTimeContainer_textContent.value = calculateTime(parseFloat(seekSlider.value.value))
-  
+
   if (svg.value) {
     svg.value.setCurrentTime(parseFloat(seekSlider.value.value))
   }
-  
+
   raf.value = requestAnimationFrame(whilePlaying)
 }
 
@@ -528,9 +423,9 @@ const runAudioPath = async () => {
 
 const svgDraw = () => {
   if (!audioData.value) return
-  
+
   const path = linearPath(audioData.value, player_options.value)
-  
+
   if (!animation.value) {
     path1_d.value = path
     path2_d.value = path
@@ -539,7 +434,7 @@ const svgDraw = () => {
       animationsvg.value.setAttribute('values', path)
     }
   }
-  
+
   if (svg.value && seekSlider.value) {
     svg.value.setCurrentTime(parseFloat(seekSlider.value.value))
   }
@@ -554,27 +449,27 @@ const calculateTime = (secs: number): string => {
 
 const getAudioData = async (url: string): Promise<void> => {
   loading_audio_data.value = true
-  
+
   try {
     const res = await fetch(url)
-    
+
     if (!res.headers.get('Content-Type')?.includes('audio/')) {
       emit('on_error', { message: 'Invalid audio type', type: 'not_audio' })
       loading_audio_data.value = false
       return
     }
-    
+
     const blob = await res.blob()
     const src = URL.createObjectURL(blob)
-    
+
     if (audio.value) {
       audio.value.src = src
     }
-    
+
     const arrayBuffer = await blob.arrayBuffer()
-    
+
     if (!audioContext.value) return
-    
+
     audioContext.value.decodeAudioData(
       arrayBuffer,
       (bufferData) => {
@@ -612,8 +507,8 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
     animationframes = 10,
     normalize = true,
   } = options
-  if(!height) height = 100
-  if(!width) width = 800
+  if (!height) height = 100
+  if (!width) width = 800
 
   const framesData = getFramesData(audioBuffer, channel, animation, animationframes)
   const filteredData = getFilterData(framesData, samples)
@@ -665,18 +560,18 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].sy || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               const end_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].ex || 0)) / 100 + left
               const end_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].ey || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -694,9 +589,9 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].y || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               const end_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].ex || 0)) / 100 + left
@@ -718,17 +613,17 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].sy || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               const end_pos_x = pos_x
               const end_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].ey || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -750,9 +645,9 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const center_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].y || 0) / 100) *
-                  (type != 'bars' ? height : height * 2) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height : height * 2) *
+                -positive *
+                mirror
 
               const end_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].ex || 0)) / 100 + left
@@ -774,27 +669,27 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].sy || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               const center_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].x || 0)) / 100 + left
               const center_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].y || 0) / 100) *
-                  (type != 'bars' ? height : height * 2) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height : height * 2) *
+                -positive *
+                mirror
 
               const end_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].ex || 0)) / 100 + left
               const end_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].ey || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -812,18 +707,18 @@ const linearPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string =>
               const pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].sy || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               const end_pos_x =
                 i * fixWidth + (fixWidth * (paths[k].ex || 0)) / 100 + left
               const end_pos_y =
                 fixHeight +
                 (normalizeDataValue * (paths[k].ey || 0) / 100) *
-                  (type != 'bars' ? height / 2 : height) *
-                  -positive *
-                  mirror
+                (type != 'bars' ? height / 2 : height) *
+                -positive *
+                mirror
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -880,12 +775,12 @@ const polarPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string => 
     invertdeg = false,
     invertpath = false,
     paths = [{
-         d: 'Q', sdeg: 0, sr: 0, deg: 50, r: 100, edeg: 100, er: 0 ,
-         minshow: 0,
-         maxshow: 1,
-         normalize: false,
-         arc: 0, angle: 0, sweep: 0,
-         rx: 0, ry: 0
+      d: 'Q', sdeg: 0, sr: 0, deg: 50, r: 100, edeg: 100, er: 0,
+      minshow: 0,
+      maxshow: 1,
+      normalize: false,
+      arc: 0, angle: 0, sweep: 0,
+      rx: 0, ry: 0
     }],
     animation = false,
     animationframes = 10,
@@ -946,20 +841,20 @@ const polarPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string => 
               const pos_x =
                 left +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleStart)
+                Math.cos(angleStart)
               const pos_y =
                 top +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleStart)
+                Math.sin(angleStart)
 
               const end_pos_x =
                 left +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleEnd)
+                Math.cos(angleEnd)
               const end_pos_y =
                 top +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleEnd)
+                Math.sin(angleEnd)
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -980,29 +875,29 @@ const polarPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string => 
               const pos_x =
                 left +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleStart)
+                Math.cos(angleStart)
               const pos_y =
                 top +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleStart)
+                Math.sin(angleStart)
 
               const center_pos_x =
                 left +
                 ((length * (paths[k].r || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angle)
+                Math.cos(angle)
               const center_pos_y =
                 top +
                 ((length * (paths[k].r || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angle)
+                Math.sin(angle)
 
               const end_pos_x =
                 left +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleEnd)
+                Math.cos(angleEnd)
               const end_pos_y =
                 top +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleEnd)
+                Math.sin(angleEnd)
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -1023,29 +918,29 @@ const polarPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string => 
               const pos_x =
                 left +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleStart)
+                Math.cos(angleStart)
               const pos_y =
                 top +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleStart)
+                Math.sin(angleStart)
 
               const center_pos_x =
                 left +
                 ((length * (paths[k].r || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angle)
+                Math.cos(angle)
               const center_pos_y =
                 top +
                 ((length * (paths[k].r || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angle)
+                Math.sin(angle)
 
               const end_pos_x =
                 left +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleEnd)
+                Math.cos(angleEnd)
               const end_pos_y =
                 top +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleEnd)
+                Math.sin(angleEnd)
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -1065,20 +960,20 @@ const polarPath = (audioBuffer: AudioBuffer, options: PlayerOptions): string => 
               const pos_x =
                 left +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleStart)
+                Math.cos(angleStart)
               const pos_y =
                 top +
                 ((length * (paths[k].sr || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleStart)
+                Math.sin(angleStart)
 
               const end_pos_x =
                 left +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.cos(angleEnd)
+                Math.cos(angleEnd)
               const end_pos_y =
                 top +
                 ((length * (paths[k].er || 0) / 100) * normalizeDataValue * positive * mirror * invert + distance) *
-                  Math.sin(angleEnd)
+                Math.sin(angleEnd)
 
               if (pos_x !== last_pos_x || pos_y !== last_pos_y) {
                 path += `M ${pos_x} ${pos_y} `
@@ -1190,6 +1085,7 @@ const getNormalizeData = (filteredData: number[][]): number[][] => {
 
   return normalizeData
 }
+export type { Props, Emits }
 </script>
 
 <style scoped>
@@ -1199,14 +1095,17 @@ const getNormalizeData = (filteredData: number[][]): number[][] => {
   box-sizing: border-box;
   margin: 0;
 }
+
 :host {
   display: flex;
 }
+
 .player {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 #play {
   background: transparent;
   border: none;
@@ -1214,39 +1113,47 @@ const getNormalizeData = (filteredData: number[][]): number[][] => {
   padding: 0 0 0 10px;
   margin: 0px;
 }
+
 #play svg {
   fill: #858a8d;
   position: relative;
   transition: transform 0.3s;
   top: -0.5px;
 }
+
 #play svg:hover {
   transform: scale(1.2);
 }
+
 #play svg path {
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: 0.2s;
 }
+
 #svg {
   margin: 0 10px;
   overflow: visible;
   stroke-width: 1px;
   fill: none;
 }
+
 #path1 {
   stroke: #dadcdd;
   overflow: visible;
   stroke-linecap: round;
 }
+
 #path2 {
   stroke: #858a8d;
   overflow: visible;
   stroke-linecap: round;
 }
+
 #slider {
   position: relative;
 }
+
 #duration,
 #current-time {
   position: relative;
@@ -1257,11 +1164,13 @@ const getNormalizeData = (filteredData: number[][]): number[][] => {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   min-width: 32px;
 }
+
 #seek-slider {
   position: absolute;
   width: 100%;
   left: 0;
 }
+
 input[type='range'] {
   -webkit-appearance: none;
   width: 100%;
@@ -1270,12 +1179,15 @@ input[type='range'] {
   margin: 0px;
   border: 0px;
 }
+
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
 }
+
 input[type='range']:focus {
   outline: none;
 }
+
 input[type='range']::-ms-track {
   width: 100%;
   cursor: pointer;
@@ -1283,6 +1195,7 @@ input[type='range']::-ms-track {
   border-color: transparent;
   color: transparent;
 }
+
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   position: relative;
@@ -1293,12 +1206,15 @@ input[type='range']::-webkit-slider-thumb {
   cursor: pointer;
   box-shadow: none;
 }
+
 input[type='range']::-webkit-slider-thumb {
   transition: transform 0.3s;
 }
+
 input[type='range']:active::-webkit-slider-thumb {
   transform: scale(1.5);
 }
+
 input[type='range']::-moz-range-thumb {
   height: 12.5px;
   width: 12.5px;
@@ -1308,9 +1224,11 @@ input[type='range']::-moz-range-thumb {
   box-shadow: none;
   border: 0px;
 }
+
 input[type='range']:active::-moz-range-thumb {
   transform: scale(1.5);
 }
+
 span {
   color: red;
 }

@@ -1,12 +1,13 @@
 {
   "name": "vue3-wave-audio-player",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Vue 3 Component for wave audio player",
   "license": "MIT",
   "author": "Ariful Islam <imdarif122@mail.com>",
   "private": false,
   "main": "dist/vue3-wave-audio-player.umd.js",
   "module": "dist/vue3-wave-audio-player.es.js",
+  "types": "dist/types/index.d.ts",
   "files": [
     "dist"
   ],
