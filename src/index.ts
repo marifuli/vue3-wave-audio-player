@@ -1,5 +1,5 @@
 import Vue3WaveAudioPlayer from './components/Vue3WaveAudioPlayer.vue'
-import type { Props, Emits } from './components/Vue3WaveAudioPlayer.vue'
+import type { Props, Emits, PlayerError } from './components/Vue3WaveAudioPlayer.vue'
 
 // Optional: allow app.use(Vue3WaveAudioPlayer)
 Vue3WaveAudioPlayer.install = (app: any) => {
@@ -10,4 +10,4 @@ Vue3WaveAudioPlayer.install = (app: any) => {
 }
 
 export default Vue3WaveAudioPlayer
-export type { Props as Vue3WaveAudioPlayerProps, Emits as Vue3WaveAudioPlayerEmits }
+export type { Props as Vue3WaveAudioPlayerProps, Emits as Vue3WaveAudioPlayerEmits, PlayerError as Vue3WaveAudioPlayerError }

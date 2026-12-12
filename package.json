@@ -1,6 +1,6 @@
 {
   "name": "vue3-wave-audio-player",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Vue 3 Component for wave audio player",
   "license": "MIT",
   "author": "Ariful Islam <imdarif122@mail.com>",
@@ -40,6 +40,7 @@
     "eslint-plugin-vue": "^10.6.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",
+    "vite-plugin-css-injected-by-js": "^4.0.1",
     "vue-tsc": "^3.2.1"
   },
   "browserslist": [
