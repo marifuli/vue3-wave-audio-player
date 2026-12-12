@@ -21,6 +21,8 @@
 
     <h4>Big file, 33 MB, no seeking</h4>
     <Vue3WaveAudioPlayer :wave_width="250" :wave_height="40" src="/__gen.wav?seconds=750&kbps=6000" disable_seeking />
+    <h4>Remote Big file, 33 MB, no seeking</h4>
+    <Vue3WaveAudioPlayer :wave_width="250" :wave_height="40" src="https://lernwelt-deutsch.de/storage/quizzes/audios/audio_of_11096_user_18_1796832234_.mp3" disable_seeking />
 
     <h4>Errors (browser language)</h4>
     <Vue3WaveAudioPlayer :wave_width="250" :wave_height="40" src="/__status/404" />

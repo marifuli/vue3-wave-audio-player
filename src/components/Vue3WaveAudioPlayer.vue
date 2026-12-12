@@ -56,16 +56,16 @@
         step="any" :disabled="status !== 'ready' || !duration" :style="{
           height: wave_height + 'px'
         }" @input="sliderInput" @change="sliderChange" />
-      <div v-if="show_progress && status === 'loading'" class="overlay progress" part="progress" role="progressbar"
+      <div v-if="show_progress && status === 'loading'" class="wap-overlay wap-progress" part="progress" role="progressbar"
         aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progressPercent ?? undefined" :aria-valuetext="progressLabel">
-        <div class="progress-label" part="progress-label">{{ progressLabel }}</div>
-        <div class="progress-track" part="progress-track">
-          <div class="progress-fill" part="progress-bar" :class="{ indeterminate: progressPercent === null }"
+        <div class="wap-progress-label" part="progress-label">{{ progressLabel }}</div>
+        <div class="wap-progress-track" part="progress-track">
+          <div class="wap-progress-fill" part="progress-bar" :class="{ 'wap-indeterminate': progressPercent === null }"
             :style="progressPercent === null ? undefined : { width: progressPercent + '%' }"></div>
         </div>
       </div>
-      <div v-else-if="show_errors && (status === 'error' || notice)" class="overlay"
-        :class="status === 'error' ? 'error' : 'notice'" part="error" role="alert"
+      <div v-else-if="show_errors && (status === 'error' || notice)" class="wap-overlay"
+        :class="status === 'error' ? 'wap-error' : 'wap-notice'" part="error" role="alert"
         :title="error?.serverMessage || error?.message || notice">
         {{ status === 'error' ? error?.message : notice }}
       </div>
@@ -826,6 +826,7 @@ export type { Props, Emits, PlayerError }
   font-size: 16px;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   min-width: 32px;
+  font-size: 12px;
 }
 
 #seek-slider {
@@ -913,8 +914,14 @@ span {
   cursor: default;
 }
 
+/* nothing to seek while the file loads or failed: no thumb on top of the progress bar / message */
+.player[data-state='loading'] #seek-slider,
+.player[data-state='error'] #seek-slider {
+  visibility: hidden;
+}
+
 /* loading progress and messages are drawn over the (still empty) wave */
-.overlay {
+.wap-overlay {
   position: absolute;
   inset: 0;
   display: flex;
@@ -929,16 +936,16 @@ span {
   margin-left: 10px;
 }
 
-.overlay.error {
+.wap-overlay.wap-error {
   color: #c0392b;
   overflow-y: auto;
 }
 
-.overlay.notice {
+.wap-overlay.wap-notice {
   color: #8a6d1d;
 }
 
-.progress-label {
+.wap-progress-label {
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -946,7 +953,7 @@ span {
   margin-left: 10px;
 }
 
-.progress-track {
+.wap-progress-track {
   position: relative;
   height: 6px;
   border-radius: 3px;
@@ -954,14 +961,14 @@ span {
   overflow: hidden;
 }
 
-.progress-fill {
+.wap-progress-fill {
   height: 100%;
   border-radius: 3px;
   background: #4fc3f7;
   transition: width 0.2s linear;
 }
 
-.progress-fill.indeterminate {
+.wap-progress-fill.wap-indeterminate {
   width: 40%;
   animation: wave-player-indeterminate 1.1s ease-in-out infinite;
 }
@@ -976,7 +983,7 @@ span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-fill.indeterminate {
+  .wap-progress-fill.wap-indeterminate {
     animation-duration: 3s;
   }
 }

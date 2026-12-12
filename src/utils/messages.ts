@@ -78,10 +78,15 @@ const de: Record<MessageKey, string> = {
 
 const catalog: Record<Locale, Record<MessageKey, string>> = { en, de }
 
-/** `preferred` (the locale prop) wins; otherwise the browser's languages are checked in order; English is the fallback. */
-export function detectLocale(preferred: string): Locale {
-  if(window.app_language) return window.app_language;
+/**
+ * The language of the page (`window.app_language`, if the host app sets it) wins, then the `locale` prop, then the
+ * browser's languages in order. Only "en" and "de" exist: anything else (e.g. "fr", "de-DE" is fine) is skipped and
+ * English is the fallback.
+ */
+export function detectLocale(preferred?: string | null): Locale {
   const candidates: string[] = []
+  const host = typeof window !== 'undefined' ? (window as unknown as { app_language?: unknown }).app_language : undefined
+  if (host) candidates.push(String(host))
   if (preferred) candidates.push(preferred)
   if (typeof navigator !== 'undefined') {
     if (Array.isArray(navigator.languages)) candidates.push(...navigator.languages)
